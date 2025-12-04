@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Giraffe Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+<!-- Шапка -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                    <i class="fas fa-giraffe"></i>
+                    <span>Giraffe Restaurant</span>
+                </a>
+            </div>
+
+            <div class="auth-buttons">
+                <a href="index.html" class="btn-login">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button id="logoutBtn" class="btn-register">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Личный кабинет -->
+<section class="profile-section">
+    <div class="container">
+        <h2 class="section-title animate__animated animate__fadeInUp">Личный кабинет</h2>
+
+        <div class="profile-container">
+            <div class="profile-card animate__animated animate__fadeInLeft">
+                <div class="profile-header">
+                    <div class="avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="userProfileName">Загрузка...</h3>
+                        <p id="userProfileEmail">Загрузка...</p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.1s">
+                        <i class="fas fa-coins"></i>
+                        <div>
+                            <h4>Бонусы</h4>
+                            <p class="stat-value" id="profileBonuses">0 сом</p>
+                        </div>
+                    </div>
+                    <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <h4>Уровень</h4>
+                            <p class="stat-value" id="userLevel">Новичок</p>
+                        </div>
+                    </div>
+                    <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <h4>В системе</h4>
+                            <p class="stat-value" id="userSince">Сегодня</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <a href="index.html#menu" class="profile-btn" id="playAgainBtn">
+                        <i class="fas fa-gamepad"></i> Играть за бонусы
+                    </a>
+                    <button class="profile-btn" id="clearDataBtn">
+                        <i class="fas fa-trash-alt"></i> Очистить данные
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-history animate__animated animate__fadeInRight">
+                <h3><i class="fas fa-history"></i> История бонусов</h3>
+                <div class="history-list" id="bonusHistory">
+                    <!-- История будет загружена через JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Статистика -->
+<section class="stats-section">
+    <div class="container">
+        <h3 class="section-subtitle">Ваша активность</h3>
+
+        <div class="stats-grid">
+            <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s">
+                <div class="stat-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h4>Сыграно игр</h4>
+                <p class="stat-number" id="gamesPlayed">0</p>
+            </div>
+
+            <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+                <div class="stat-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h4>Всего заработано</h4>
+                <p class="stat-number" id="totalEarned">0 сом</p>
+            </div>
+
+            <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h4>Лучший счет</h4>
+                <p class="stat-number" id="bestScore">0</p>
+            </div>
+
+            <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h4>Время в игре</h4>
+                <p class="stat-number" id="timePlayed">0 мин</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="acc.js"></script>
+</body>
+</html>

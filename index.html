@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giraffe Restaurant | Меню</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+<!-- Шапка -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo animate__animated animate__pulse">
+                <i class="fas fa-giraffe"></i>
+                <span>Giraffe Restaurant</span>
+            </div>
+
+            <div class="auth-buttons">
+                <!-- Кнопки для неавторизованных пользователей -->
+                <div id="guestButtons">
+                    <button id="loginBtn" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                    <button id="registerBtn" class="btn-register">
+                        <i class="fas fa-user-plus"></i> Регистрация
+                    </button>
+                </div>
+
+                <!-- Кнопка для авторизованных пользователей -->
+                <div id="userButtons" style="display: none;">
+                    <a href="acc.html" class="account-btn">
+                        <i class="fas fa-user-circle"></i> Личный кабинет
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Остальной код остается без изменений... -->
+<!-- Анимированный карусель баннеров -->
+<section class="carousel-section">
+    <div class="carousel-container">
+        <div class="carousel-slide active animate__animated animate__fadeIn">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=400&fit=crop" alt="Ресторан">
+            <div class="carousel-text">
+                <h2 class="animate__animated animate__fadeInUp">Добро пожаловать!</h2>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Лучшая кухня в городе</p>
+            </div>
+        </div>
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&h=400&fit=crop" alt="Акция 1">
+            <div class="carousel-text">
+                <h2>Скидка 20% на все десерты</h2>
+                <p>Только по выходным</p>
+            </div>
+        </div>
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=400&fit=crop" alt="Акция 2">
+            <div class="carousel-text">
+                <h2>Бесплатный напиток</h2>
+                <p>При заказе от 500 сом</p>
+            </div>
+        </div>
+
+        <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
+        <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+
+        <div class="carousel-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </div>
+</section>
+
+<!-- Кнопка получения бонусов -->
+<section class="bonus-section">
+    <div class="container">
+        <button id="getBonusesBtn" class="bonus-btn animate__animated animate__pulse animate__infinite">
+            <i class="fas fa-gamepad"></i>
+            <span>Получить бонусы</span>
+            <i class="fas fa-gift"></i>
+        </button>
+    </div>
+</section>
+
+<!-- Меню с категориями -->
+<section class="menu-section" id="menu">
+    <div class="container">
+        <h2 class="section-title animate__animated">Наше меню</h2>
+
+        <!-- Категории -->
+        <div class="categories">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-utensils"></i> Все
+            </button>
+            <button class="category-btn" data-category="drinks">
+                <i class="fas fa-glass-martini"></i> Напитки
+            </button>
+            <button class="category-btn" data-category="main">
+                <i class="fas fa-drumstick-bite"></i> Основные блюда
+            </button>
+            <button class="category-btn" data-category="desserts">
+                <i class="fas fa-ice-cream"></i> Десерты
+            </button>
+            <button class="category-btn" data-category="appetizers">
+                <i class="fas fa-cheese"></i> Закуски
+            </button>
+        </div>
+
+        <!-- Контейнер для позиций меню -->
+        <div class="menu-items-container" id="menuItems">
+            <!-- Позиции будут загружены через JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно входа/регистрации -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+
+        <div class="auth-tabs">
+            <button class="tab-btn active" data-tab="login">Вход</button>
+            <button class="tab-btn" data-tab="register">Регистрация</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Форма входа -->
+            <div class="tab-pane active" id="loginTab">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Пароль</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Войти</button>
+                </form>
+            </div>
+
+            <!-- Форма регистрации -->
+            <div class="tab-pane" id="registerTab">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName"><i class="fas fa-user"></i> Имя</label>
+                        <input type="text" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword"><i class="fas fa-lock"></i> Пароль</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно игры -->
+<div class="modal" id="gameModal">
+    <div class="modal-content game-modal">
+        <span class="close-modal">&times;</span>
+        <h2><i class="fas fa-gamepad"></i> Игра за бонусы</h2>
+
+        <div class="game-container">
+            <div class="game-info">
+                <p>Кликайте на падающие предметы, чтобы заработать бонусы!</p>
+                <div class="score-board">
+                    <div class="score-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Время: <span id="gameTimer">30</span>с</span>
+                    </div>
+                    <div class="score-item">
+                        <i class="fas fa-star"></i>
+                        <span>Счет: <span id="gameScore">0</span></span>
+                    </div>
+                    <div class="score-item">
+                        <i class="fas fa-coins"></i>
+                        <span>Бонусы: <span id="gameBonuses">0</span> сом</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-area" id="gameArea">
+                <!-- Здесь будут появляться падающие предметы -->
+            </div>
+
+            <button id="startGameBtn" class="game-start-btn">
+                <i class="fas fa-play"></i> Начать игру
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
